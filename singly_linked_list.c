@@ -95,6 +95,7 @@ void delete_end(){
 }
 void delect_specific_value(int value){
     struct Node* temp;
+    struct Node* prev= NULL;
     if (head==NULL){
         printf("List is empty\n");
         return;
@@ -104,25 +105,45 @@ void delect_specific_value(int value){
         delete_beginning();
         return;
     }
-    while (temp->next->data!= value){
-        temp= temp->next;
-        if (temp->next->next==NULL&&temp->next->data!= value){
-            printf("Not found\n");
-            return;
-        }
-        if(temp->next->data = value){
-            printf("%d delected\n", temp->next->data);
-            free(temp->next);
-            temp->next=NULL;
-            return;
-        }
+    while (temp!= NULL&& temp->data!= value){
+        prev= temp;
+        temp=temp->next;
     }
-    printf("%d delected\n", temp->next->data);
-    temp->next=temp->next->next;
+
+    if (temp== NULL){
+        printf("Not found");
+    }
+    prev->next=temp->next;
+    printf("%d deleted\n", value);
+    free(temp);
     
    
 }
 
+void deletion_at_position(int position){
+    struct Node* temp;
+    int i=1;
+    if (head==NULL){
+        printf("List empty\n");
+        return;
+    }
+    if (position==0){
+        delete_beginning();
+        return;
+    }
+    temp=head;
+    while(i != position&& temp->next!=NULL){
+        temp= temp->next;
+        i++;
+    }
+    if (temp->next==NULL&&i!=position){
+        printf("%d", i);
+        printf("Out of range\n");
+        return;
+    }
+    int value=temp->data;
+    delect_specific_value(value);
+}
 void dispaly(){
     struct Node* temp;
     if (head==NULL){
@@ -193,6 +214,11 @@ void main(){
             printf("Enter the value to remove: ");
             scanf("%d", &value);
             delect_specific_value(value);
+            break;
+        case 9:
+            printf("Enter the index to remove: ");
+            scanf("%d", &value);
+            deletion_at_position(value);
             break;
 
 
