@@ -65,8 +65,69 @@ void insert_specific_point(int value, int position){
     temp->next= newnode;
 }
 
+void delete_beginning(){
+    struct Node* temp;
+    
+    temp= head;
+    if(temp==NULL){
+        printf("list is empty\n");
+        return;
+    }
+    head=temp->next;
+    printf("%d removed\n", temp->data);
+    free(temp);
+    
+}
+void delete_end(){
+    struct Node* temp;
+    temp= head;
+    if(head==NULL){
+        printf("list is empty\n");
+        return;
+        }
+    while(temp->next->next!=NULL){
+        temp= temp->next;
+    }
+    printf("%d delected\n", temp->next->data);
+    free(temp->next);
+    temp->next=NULL;
+    
+}
+void delect_specific_value(int value){
+    struct Node* temp;
+    if (head==NULL){
+        printf("List is empty\n");
+        return;
+    }
+    temp=head;
+    if(temp->data==value){
+        delete_beginning();
+        return;
+    }
+    while (temp->next->data!= value){
+        temp= temp->next;
+        if (temp->next->next==NULL&&temp->next->data!= value){
+            printf("Not found\n");
+            return;
+        }
+        if(temp->next->data = value){
+            printf("%d delected\n", temp->next->data);
+            free(temp->next);
+            temp->next=NULL;
+            return;
+        }
+    }
+    printf("%d delected\n", temp->next->data);
+    temp->next=temp->next->next;
+    
+   
+}
+
 void dispaly(){
     struct Node* temp;
+    if (head==NULL){
+        printf("List is Empty\n");
+    }
     temp= head;
     while (temp!=NULL)
     {
@@ -85,7 +146,10 @@ void main(){
 
         printf("Enter Your Choice\n");
         printf("1 for push at beginning\n2 for push at the end\n"
-             "3 for display\n4 for insert at specific point\n5 to exit\n");
+             "3 for display\n4 for insert at specific point\n"
+             "5 to exit\n6 for delete at the beginning\n"
+             "7 for delect at the end\n"
+             "8 for delect value:  " );
         scanf("%d",&choice);
 
 
@@ -117,7 +181,21 @@ void main(){
         case 5:
             choice=5;
             break;
+
+        case 6:
+            delete_beginning();
+            break;
         
+        case 7:
+            delete_end();
+            break;
+        case 8:
+            printf("Enter the value to remove: ");
+            scanf("%d", &value);
+            delect_specific_value(value);
+            break;
+
+
         default:
             printf("invalid value entered\n");
             break;
