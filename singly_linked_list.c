@@ -158,6 +158,30 @@ void dispaly(){
     }
 
 }
+void search(int value){
+    struct Node* temp;
+    int position=1;
+    int flag=0;
+    if (head==NULL){
+        printf("Empty List\n");
+        return;
+    }
+    temp= head;
+    while(temp!= NULL){
+        if (temp->data==value){
+            printf("%d found at %d index \n", temp->data, position);
+            flag=1;
+
+        }
+        temp= temp->next;
+        position++;
+    }
+    if(flag==0){
+        printf("Value Not Found\n");
+        return;
+    }
+    
+}
 
 void main(){
     int value;
@@ -170,7 +194,8 @@ void main(){
              "3 for display\n4 for insert at specific point\n"
              "5 to exit\n6 for delete at the beginning\n"
              "7 for delect at the end\n"
-             "8 for delect value:  " );
+             "8 for delect value\n"
+             "9 for search by value: " );
         scanf("%d",&choice);
 
 
@@ -216,6 +241,11 @@ void main(){
             delect_specific_value(value);
             break;
         case 9:
+            printf("Enter the value to search: ");
+            scanf("%d", &value);
+            search(value);
+            break;
+        case 10:
             printf("Enter the index to remove: ");
             scanf("%d", &value);
             deletion_at_position(value);
