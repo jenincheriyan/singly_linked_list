@@ -93,7 +93,7 @@ void delete_end(){
     temp->next=NULL;
     
 }
-void delect_specific_value(int value){
+void deletion_specific_value(int value){
     struct Node* temp;
     struct Node* prev= NULL;
     if (head==NULL){
@@ -142,7 +142,7 @@ void deletion_at_position(int position){
         return;
     }
     int value=temp->data;
-    delect_specific_value(value);
+    deletion_specific_value(value);
 }
 void dispaly(){
     struct Node* temp;
@@ -193,9 +193,9 @@ void main(){
         printf("1 for push at beginning\n2 for push at the end\n"
              "3 for display\n4 for insert at specific point\n"
              "5 to exit\n6 for delete at the beginning\n"
-             "7 for delect at the end\n"
-             "8 for delect value\n"
-             "9 for search by value: " );
+             "7 for deletion at the end\n"
+             "8 for deletion value\n"
+             "9 for search by value\n10 for detetion by position: " );
         scanf("%d",&choice);
 
 
@@ -238,7 +238,7 @@ void main(){
         case 8:
             printf("Enter the value to remove: ");
             scanf("%d", &value);
-            delect_specific_value(value);
+            deletion_specific_value(value);
             break;
         case 9:
             printf("Enter the value to search: ");
